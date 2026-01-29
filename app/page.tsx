@@ -16,15 +16,12 @@ export default function Home() {
     }, 1000); // Wait for exit animation
   };
 
-  // Fix TS inference for easing array
-  const EASE = [0.22, 1, 0.36, 1] as const;
-
-  const contentVariants = {
-    enter: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
-    exit: { opacity: 0, y: -20, filter: "blur(10px)", transition: { duration: 0.8, ease: EASE } }
+  const contentVariants: any = {
+    enter: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeInOut" } },
+    exit: { opacity: 0, y: -20, filter: "blur(10px)", transition: { duration: 0.8, ease: "easeInOut" } }
   };
 
-  const flowerVariants = {
+  const flowerVariants: any = {
     enter: { opacity: 1, transition: { duration: 1.5, delay: 0.5 } },
     exit: { opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }
   };
